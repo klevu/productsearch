@@ -6,6 +6,7 @@ use Klevu\Logger\Api\LogFileNameProviderInterface;
 use Klevu\Logger\Api\StoreScopeResolverInterface;
 use Klevu\Logger\Controller\Adminhtml\AbstractLogDownload;
 use Klevu\Logger\Validator\ArgumentValidationTrait;
+use Klevu\Search\Helper\Config as Klevu_HelperConfig;
 use Klevu\Search\Helper\Data as Klevu_HelperData;
 use Magento\Backend\App\Action\Context as ActionContext;
 use Magento\Framework\App\Filesystem\DirectoryList;
@@ -19,6 +20,11 @@ use Psr\Log\LoggerInterface;
 class Logdownload extends AbstractLogDownload
 {
     use ArgumentValidationTrait;
+
+    /**
+     * @see _isAllowed()
+     */
+    const ADMIN_RESOURCE = Klevu_HelperConfig::ADMIN_RESOURCE_CONFIG;
 
     /**
      * Logdownload constructor.

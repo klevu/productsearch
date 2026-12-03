@@ -317,6 +317,9 @@ class Sync extends AbstractModel
      */
     public function clearKlevuLockFile($filename = null)
     {
+        if (!$this->isValidKlevuLockFileName($filename)) {
+            return 'Invalid lock file name. ';
+        }
         $fullFileName = $this->directoryList->getPath(DirectoryList::VAR_DIR) . "/" . $filename;
         if (!$this->fileDriver->isWritable($fullFileName)) {
             return sprintf("Permissions denied for lock file (%s) deletion. ", $filename);
@@ -326,6 +329,20 @@ class Sync extends AbstractModel
         } else {
             return sprintf("Lock file (%s) deleted. ", $filename);
         }
+    }
+
+    /**
+     * Only plain file names of the sync lock files listed by getKlevuLockStatus() are accepted,
+     * so a request can never point outside var/ or at a file that is not a Klevu lock file
+     *
+     * @param mixed $filename
+     *
+     * @return bool
+     */
+    public function isValidKlevuLockFileName($filename)
+    {
+        return is_string($filename)
+            && (bool)preg_match('/^[A-Za-z0-9_-]*klevu_running_index\.lock$/', $filename);
     }
 
     /**

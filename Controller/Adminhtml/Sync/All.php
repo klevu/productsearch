@@ -22,6 +22,11 @@ use Magento\Store\Model\StoreManagerInterface;
 class All extends Action
 {
     /**
+     * @see _isAllowed()
+     */
+    const ADMIN_RESOURCE = 'Klevu_Search::sync';
+
+    /**
      * @var StoreManagerInterface
      */
     protected $_storeModelStoreManagerInterface;
@@ -145,14 +150,6 @@ class All extends Action
         $this->_storeModelStoreManagerInterface->setCurrentStore(0);
 
         return $this->_redirect($this->_redirect->getRefererUrl());
-    }
-
-    /**
-     * @return true
-     */
-    protected function _isAllowed()
-    {
-        return true;
     }
 
     /**

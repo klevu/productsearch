@@ -137,14 +137,16 @@ class Syncstoreview extends Action
                 $storeId = (int)$this->_request->getParam('store');
             }
             $store = $this->_storeManager->getStore($storeId);
-            $hashKey = urlencode($this->_request->getParam('hashkey'));
+            $hashKeyParam = $this->_request->getParam('hashkey');
+            $hashKey = is_string($hashKeyParam) ? urlencode($hashKeyParam) : '';
 
             $helperManager = $this->_klevuSyncModel->getHelper();
             $configHelper = $helperManager->getConfigHelper();
             $restApiKey = $configHelper->getRestApiKey((int)$storeId);
             $storeRestApi = $restApiKey ? hash('sha256', (string)$restApiKey) : '';
 
-            if ($storeRestApi === $hashKey) {
+            // A store without a REST key must never match: both sides would be empty strings
+            if ('' !== $storeRestApi && '' !== $hashKey && hash_equals($storeRestApi, $hashKey)) {
                 $this->_storeManager->setCurrentStore($storeId);
                 $website = $store->getWebsite();
                 $this->_searchHelperData->log(LoggerConstants::ZEND_LOG_INFO, sprintf(
