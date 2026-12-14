@@ -13,6 +13,11 @@ use Magento\Framework\Event\ManagerInterface;
 class Clearcron extends \Magento\Backend\App\Action
 {
     /**
+     * @see _isAllowed()
+     */
+    const ADMIN_RESOURCE = 'Klevu_Search::sync';
+
+    /**
      * @var \Magento\Store\Model\StoreManagerInterface
      */
     protected $_storeModelStoreManagerInterface;
@@ -51,11 +56,6 @@ class Clearcron extends \Magento\Backend\App\Action
         $this->_frameworkEventManagerInterface = $context->getEventManager();
 
         parent::__construct($context);
-    }
-    
-    protected function _isAllowed()
-    {
-         return true;
     }
     
     /* clear the cron entry */

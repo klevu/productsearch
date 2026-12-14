@@ -244,16 +244,17 @@ class Request extends \Magento\Framework\DataObject
     protected function build()
     {
         $client = ObjectManager::getInstance()->get('Zend\Http\Client');
+        // Verify Klevu's TLS certificate: requests carry the REST API key and catalogue data
         if (!empty($this->getHeaders())) {
             $client
                 ->setUri($this->getEndpoint())
                 ->setMethod($this->getMethod())
-                ->setOptions(['sslverifypeer' => false])
+                ->setOptions(['sslverifypeer' => true, 'sslverifypeername' => true])
                 ->setHeaders($this->getHeaders());
         } else {
             $client
                 ->setUri($this->getEndpoint())
-                ->setOptions(['sslverifypeer' => false])
+                ->setOptions(['sslverifypeer' => true, 'sslverifypeername' => true])
                 ->setMethod($this->getMethod());
         }
 

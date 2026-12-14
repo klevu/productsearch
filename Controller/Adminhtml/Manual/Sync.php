@@ -13,6 +13,11 @@ use Magento\Framework\Event\ManagerInterface as EventManagerInterface;
 class Sync extends Action
 {
     /**
+     * @see _isAllowed()
+     */
+    const ADMIN_RESOURCE = 'Klevu_Search::sync';
+
+    /**
      * @var EventManagerInterface
      */
     protected $_eventManager;
@@ -53,13 +58,5 @@ class Sync extends Action
         $this->_eventManager->dispatch('content_data_to_sync', []);
         $this->_klevuSession->unsFirstSync();
         return $this->_redirect($this->_redirect->getRefererUrl());
-    }
-    
-    /**
-     * @return bool
-     */
-    protected function _isAllowed()
-    {
-        return true;
     }
 }
