@@ -13,6 +13,11 @@ use Magento\Framework\Event\ManagerInterface;
 class Clearlock extends \Magento\Backend\App\Action
 {
     /**
+     * @see _isAllowed()
+     */
+    const ADMIN_RESOURCE = 'Klevu_Search::sync';
+
+    /**
      * @var \Magento\Store\Model\StoreManagerInterface
      */
     protected $_storeModelStoreManagerInterface;
@@ -52,16 +57,17 @@ class Clearlock extends \Magento\Backend\App\Action
 
         parent::__construct($context);
     }
-    
-    protected function _isAllowed()
-    {
-         return true;
-    }
-    
-    /* clear the cron entry */
+
+    /* clear the lock file */
     public function execute()
     {
-		$filename = $this->getRequest()->getParam('filename');
+        $filename = $this->getRequest()->getParam('filename');
+        if (!$this->_modelSync->isValidKlevuLockFileName($filename)) {
+            $this->messageManager->addErrorMessage(__('Invalid lock file name.'));
+            $this->_redirect($this->_redirect->getRefererUrl());
+
+            return;
+        }
         $message = $this->_modelSync->clearKlevuLockFile($filename);
         $this->messageManager->addSuccessMessage(__($message));
         $this->_redirect($this->_redirect->getRefererUrl());
